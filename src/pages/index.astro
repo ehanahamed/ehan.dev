@@ -12,7 +12,6 @@ import MITRacecarNeoLogo from '../assets/mit-racecar-neo-logo.png';
 import LightSunIcon from '../components/icons/LightSun.astro';
 import DarkMoonIcon from '../components/icons/DarkMoon.astro';
 import GlobeIcon from '../components/icons/Globe.astro';
-import ParticleRays from '../components/particle-rays/ParticleRays.jsx';
 ---
 <style>
     .top-menu-link {
@@ -165,7 +164,6 @@ import ParticleRays from '../components/particle-rays/ParticleRays.jsx';
         z-index: 9;
         height: 4rem;
         background-color: var(--eh-bg--1);
-        pointer-events: none;
     }
     #trans-dots-backlight-ct.eh-backlight-active {
         opacity: 0.7;
@@ -175,52 +173,51 @@ import ParticleRays from '../components/particle-rays/ParticleRays.jsx';
     }
 </style>
 <Layout title="Ehan Ahamed">
-    <div style="position: relative; margin-top: 0; overflow: clip; pointer-events: none;">
-        <div class="flex" style="align-items: center; justify-content: end; padding: 2rem 2rem 0 0; background-color: var(--bg-1);">
-            <div class="flex" style="flex-direction: column; gap: 0; align-items: center; justify-content: start;">
-                <p class="fg0" style="font-size: 0.9rem; pointer-events: auto;">Light/Dark</p>
-                <button class="icon-only-button only-light-theme" style="pointer-events: auto; padding: 0.6rem;" id="to-dark-theme">
-                    <DarkMoonIcon width="1.5rem" height="1.5rem" style="display: block;" />
-                </button>
-                <button class="icon-only-button only-dark-theme" style="pointer-events: auto; padding: 0.6rem;" id="to-light-theme">
-                    <LightSunIcon width="1.5rem" height="1.5rem" style="display: block;" />
-                </button>
-            </div>
+    <div class="flex" style="align-items: center; justify-content: end; padding: 2rem 2rem 0 0; background-color: var(--bg-1);">
+        <div class="flex" style="flex-direction: column; gap: 0; align-items: center; justify-content: start;">
+            <p class="fg0" style="font-size: 0.9rem;">Light/Dark</p>
+            <button class="icon-only-button only-light-theme" style="padding: 0.6rem;" id="to-dark-theme">
+                <DarkMoonIcon width="1.5rem" height="1.5rem" style="display: block;" />
+            </button>
+            <button class="icon-only-button only-dark-theme" style="padding: 0.6rem;" id="to-light-theme">
+                <LightSunIcon width="1.5rem" height="1.5rem" style="display: block;" />
+            </button>
         </div>
-        <div class="grid page" style="margin-top: 0px; padding: 1rem 0 2rem 0; background-color: var(--bg-1);">
-            <div class="content">
-                <div class="flex" style="height: 100%; flex-direction: row; align-items: end; justify-content: space-between; row-gap: 1rem; column-gap: 4rem;">
-                    <h1 style="margin-bottom: 0; pointer-events: auto;">Ehan A</h1>
-                    <div class="flex bx-sh-ch-p" style="flex-direction: column; flex-wrap: nowrap; gap: 0.4rem;">
-                        <p style="pointer-events: auto;">Open Source Contributor & Developer</p>
-                        <p style="pointer-events: auto;">High School Student</p>
-                        <p style="pointer-events: auto;">MIT BWSI 2026</p>
-                        <p style="pointer-events: auto;">Volunteer Tutor<span class="eh-optional-in-headline"> & Peer Reviewer</span>, Schoolhouse.world</p>
-                    </div>
+    </div>
+    <div class="grid page" style="margin-top: 0px; padding: 1rem 0 2rem 0; background-color: var(--bg-1);">
+        <div class="content">
+            <div class="flex" style="height: 100%; flex-direction: row; align-items: end; justify-content: space-between; row-gap: 1rem; column-gap: 4rem;">
+                <h1 style="margin-bottom: 0;">Ehan A</h1>
+                <div class="text fg0 flex" style="flex-direction: column; flex-wrap: nowrap; gap: 0.4rem;">
+                    <p>Open Source Contributor & Developer</p>
+                    <p>High School Student</p>
+                    <p>MIT BWSI 2026</p>
+                    <p>Volunteer Tutor<span class="eh-optional-in-headline"> & Peer Reviewer</span>, Schoolhouse.world</p>
                 </div>
             </div>
         </div>
-        <div style="background-color: var(--bg-1); margin-top: 0;">
-            <div class="grid page eh-content-on-bg--1" style="background-color: var(--eh-bg--1); padding-top: 3rem; margin-top: 0px; padding-bottom: 2rem;">
+    </div>
+    <div style="background-color: var(--bg-1); margin-top: 0;">
+        <div class="grid page eh-content-on-bg--1" style="background-color: var(--eh-bg--1); padding-top: 3rem; margin-top: 0px; padding-bottom: 2rem; border-radius: 2rem 2rem 0 0; box-shadow: inset 0px 2px 2px -2px var(--above-box-shadow-color);">
             <div class="content">
                 <div class="flex">
                     <div>
-                        <p class="fg0" style="pointer-events: auto; padding-left: 0.8rem;">Codeberg:</p>
-                            <a class="button faint" style="pointer-events: auto; margin-top: 0px;" href="https://codeberg.org/ehanahamed">
+                        <p class="fg0" style="padding-left: 0.8rem;">Codeberg:</p>
+                        <a class="button faint" style="margin-top: 0px;" href="https://codeberg.org/ehanahamed">
                             <CodebergIcon></CodebergIcon>
                             ehanahamed
                         </a>
                     </div>
                     <div>
-                            <p class="fg0" style="pointer-events: auto; padding-left: 0.8rem;">GitHub:</p>
-                            <a class="button faint" style="pointer-events: auto; margin-top: 0px;" href="https://github.com/ehanahamed">
+                        <p class="fg0" style="padding-left: 0.8rem;">GitHub:</p>
+                        <a class="button faint" style="margin-top: 0px;" href="https://github.com/ehanahamed">
                             <GitHubIcon></GitHubIcon>
                             ehanahamed
                         </a>
                     </div>
                     <div>
-                            <p class="fg0" style="pointer-events: auto; padding-left: 0.8rem;">LinkedIn:</p>
-                            <a class="button faint" style="pointer-events: auto; margin-top: 0px;" href="https://linkedin.com/in/ehanahamed">
+                        <p class="fg0" style="padding-left: 0.8rem;">LinkedIn:</p>
+                        <a class="button faint" style="margin-top: 0px;" href="https://linkedin.com/in/ehanahamed">
                             <LinkedinIcon></LinkedinIcon>
                             ehanahamed
                         </a>
@@ -235,30 +232,6 @@ import ParticleRays from '../components/particle-rays/ParticleRays.jsx';
             </div>
         </div>
     </div>
-        <div style="position: absolute; top: 0; left: 0; right: 0; z-index: 2; margin-top: 0;">
-  <ParticleRays
-    client:load
-    color="#d3e6ff"
-    particleColor="#ffffff"
-    angle={0}
-    spread={2.2}
-    particleCount={15000}
-    sparkle={1}
-    rippleStrength={1}
-    intro
-    intensity={0.55}
-    length={0.7}
-    originX={0.5}
-    rayCount={30}
-    particleSize={0.9}
-    speed={0.3}
-    hoverRadius={0.16}
-    rippleSpeed={1}
-    introDuration={1.6}
-    lightMode={false}
-/>
-</div>
-</div>
     <div class="grid page trans-dots" style="--trans-dots-color: var(--eh-bg--1); margin-top: 0; position: sticky; top: 0; z-index: 10; height: 4rem;">
         <div class="content" style="height: 100%;">
             <div class="flex" style="height: 100%; align-items: center; padding-left: 1rem; gap: 0.6rem;">
